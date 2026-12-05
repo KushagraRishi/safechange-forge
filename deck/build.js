@@ -281,7 +281,7 @@ async function icon(Comp, color) {
   bar(4, 3.05, 'Keyword checklist', 55.5, X.accent5, 'keywords');
   bar(5, 4.15, 'Model + keywords', 89.5, X.dk2, 'model plus keywords');
   pill(s, 'Plan locked in git before training', BX, 5.4, 4.3, 0.46, X.accent6, C.text2, 'a6|plan locked', 14);
-  text(s, '309 FDA software recalls from 2024 to 2026, unseen in training. Model precision 39% vs 59%; it loses on security. 397 tests and CI check every number.', 0.7, 6.1, 11.9, 0.55, { fontSize: 12, color: C.accent5, valign: 'top' }, 'a7|method');
+  text(s, '309 FDA software recalls from 2024 to 2026, unseen in training. Model precision 39% vs 59%; it loses on security. 398 tests and CI check every number.', 0.7, 6.1, 11.9, 0.55, { fontSize: 12, color: C.accent5, valign: 'top' }, 'a7|method');
 
   // ============ 9. Close ============
   pres.addSection({ title: 'Closing' });

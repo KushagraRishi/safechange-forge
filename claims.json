@@ -149,10 +149,10 @@
     },
     {
       "id": "tests-total",
-      "text": "397 automated tests",
+      "text": "398 automated tests",
       "file": "logs/tests.json",
       "path": "total_tests",
-      "equals": 397
+      "equals": 398
     },
     {
       "id": "tests-pass",

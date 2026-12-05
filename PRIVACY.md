@@ -6,7 +6,7 @@ SafeChange is a Forge app that runs on Atlassian's own platform. It does not hav
 
 ## What it stores
 - **Settings** (which Confluence page is the hazard log, FDA product codes, whether FDA lookups are on) in Forge app storage on Atlassian.
-- **Risk reviews** (hazard ID, decision, note, linked test key, the reviewer's Atlassian account ID and name, time, change fingerprint) as a Jira issue property on the issue they belong to.
+- **Risk reviews** (hazard ID, decision, note, linked test key, the reviewer's Atlassian account ID, time, change fingerprint) as a Jira issue property on the issue they belong to. Names are looked up from Atlassian when shown and never stored.
 - **A cache of the parsed hazard log**, in Forge app storage, keyed by page version.
 
 ## What leaves Atlassian

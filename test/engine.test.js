@@ -51,7 +51,7 @@ async function requestJira(path, opts = {}) {
       site.props[m[1]] = JSON.parse(opts.body);
       return res(200, {});
     }
-    return site.props[m[1]] ? res(200, { value: site.props[m[1]] }) : res(404, {});
+    return site.props[m[1]] ? res(200, { value: JSON.parse(JSON.stringify(site.props[m[1]])) }) : res(404, {});
   }
   if ((m = p.match(/^\/rest\/api\/3\/issue\/([A-Z]+-\d+)\?/))) return site.issues[m[1]] ? res(200, site.issues[m[1]]) : res(404, {});
   if (p === '/rest/api/3/search/jql') {
@@ -253,4 +253,16 @@ test('privacy: an admin can turn off the one outside call (FDA lookups)', async 
   await app.adminResolver.setFdaLookups({ payload: { on: true } });
   const r2 = await app.panelResolver.recalls({ payload: { hazardId: 'HAZ-1' } });
   assert.equal(r2.disabled, undefined);
+});
+
+test('privacy: a signed review stores the account ID only, never the name', async () => {
+  site.props['PUMP-3'] = undefined;
+  site.issues['PUMP-5'] = JSON.parse(JSON.stringify(site.issues['PUMP-1']));
+  site.issues['PUMP-5'].key = 'PUMP-5';
+  site.issues['PUMP-5'].fields.description.content[0].content[0].text = 'Files changed: src/dose/limits.c';
+  const r = await app.panelResolver.sign({ context: { extension: { issue: { key: 'PUMP-5' } }, accountId: 'acc-1' }, payload: { hazardId: 'HAZ-1', decision: 'acceptable', note: 'Rate limit code reviewed against HAZ-1 control.', testKey: 'PUMP-2' } });
+  const stored = site.props['PUMP-5'].reviews['HAZ-1'];
+  assert.equal(stored.reviewer, 'acc-1');
+  assert.equal(stored.reviewerName, undefined);
+  assert.equal(r.gate.items.find((i) => i.hazard.id === 'HAZ-1').review.reviewerName, 'Ana Reviewer');
 });

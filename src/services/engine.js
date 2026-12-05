@@ -15,6 +15,16 @@ import { getIssue, getPage, getStatuses, linkedIssues, similarRecalls, getUserNa
 
 export class NotConfigured extends Error {}
 
+/**
+ * Reviews store only the Atlassian account ID. Names are looked up when shown,
+ * so SafeChange keeps no copy of anyone's name.
+ */
+async function withReviewerNames(reviews) {
+  const ids = [...new Set(Object.values(reviews).map((r) => r.reviewer).filter(Boolean))];
+  const names = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await getUserName(id)])));
+  return Object.fromEntries(Object.entries(reviews).map(([k, r]) => [k, { ...r, reviewerName: names[r.reviewer] || '' }]));
+}
+
 export async function loadHazardLog() {
   const settings = await getSettings();
   if (!settings.pageId) throw new NotConfigured('No hazard log page is set yet. Open Apps, SafeChange setup, to pick one.');
@@ -35,8 +45,8 @@ export async function checkChange(issueKey) {
   const scores = modelScores(change);
   const touched = analyzeChange(change, log.hazards, scores);
   const testKeys = Object.values(reviews).map((r) => r.testKey);
-  const tests = await getStatuses(testKeys);
-  const gate = evaluateGate(touched, reviews, print, tests);
+  const [tests, named] = await Promise.all([getStatuses(testKeys), withReviewerNames(reviews)]);
+  const gate = evaluateGate(touched, named, print, tests);
   return {
     issueKey,
     summary: change.summary,
@@ -65,14 +75,12 @@ export async function signReview({ issueKey, hazardId, decision, note, testKey, 
   const result = await checkChange(issueKey);
   const item = result.gate.items.find((i) => i.hazard.id === hazardId);
   if (!item) throw new Error(`${issueKey} does not touch ${hazardId}, so there is nothing to review.`);
-  const name = await getUserName(accountId);
   const review = {
     decision,
     note: note.trim().slice(0, 2000),
     testKey: (testKey || '').trim().toUpperCase(),
     fingerprint: result.fingerprint,
     reviewer: accountId,
-    reviewerName: name,
     reviewedAt: new Date().toISOString(),
     hazardLogVersion: result.log.page.version,
     via: via || 'panel',
