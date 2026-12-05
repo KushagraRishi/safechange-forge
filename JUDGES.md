@@ -1,7 +1,7 @@
 # Judge guide: SafeChange in about two minutes
 
 ## 1. Install (30 seconds)
-Open the install link from the Devpost page. Install SafeChange in **Jira**, then in **Confluence**, on a site with Rovo turned on.
+Open the install link from the Devpost page (the app is shared for anyone to install). Install SafeChange in **Jira**, then in **Confluence**, on a site with Rovo turned on.
 
 ## 2. Load the sample (30 seconds)
 In Jira, open **Apps, SafeChange** in the left sidebar. Under "Try it with sample data", pick a company-managed project and any Confluence space, then click **Create sample data**.
@@ -26,3 +26,4 @@ In Rovo chat, pick **SafeChange Risk Reviewer** and ask "Which hazards does this
 - What failed: `ml/RESULTS.md` (section "What failed") and `LIMITS.md`.
 - Every number in the pitch is in `claims.json`, and `scripts/check_claims.js` checks each one against the logs in CI.
 - Tests: `npm test` (Forge app) and `python -m unittest discover -s ml -p "test_*.py"` (data and model). CI runs both on every push.
+- Rerun the main test yourself: `pip install scikit-learn==1.6.1 numpy`, then `cd ml && python evaluate.py --final --again`. It scores the shipped model on the same 309 test recalls and writes `logs/ml_test_rerun.json`, next to the locked `logs/ml_test.json`, which it never overwrites. The numbers should match.

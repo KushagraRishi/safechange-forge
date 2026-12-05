@@ -141,8 +141,10 @@ def main():
     out["commit"] = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     out["run_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     name = "ml_test.json" if split == "test" else "ml_dev.json"
-    if split == "test" and (ROOT / "logs" / name).exists() and "--again" not in sys.argv:
-        raise SystemExit("The locked test was already run. Its result stands (logs/ml_test.json). Use --again only for a post hoc rerun, and report it as post hoc.")
+    if split == "test" and (ROOT / "logs" / name).exists():
+        if "--again" not in sys.argv:
+            raise SystemExit("The locked test was already run. Its result stands (logs/ml_test.json). Add --again to rerun it into logs/ml_test_rerun.json.")
+        name = "ml_test_rerun.json"  # never overwrite the locked result
     (ROOT / "logs" / name).write_text(json.dumps(out, indent=2) + "\n")
     s = out["results"]
     print(json.dumps({k: {m: round(s[k][m], 3) for m in ("recall", "precision", "f2", "caught_all", "flags_per_event")} for k in s}, indent=1))

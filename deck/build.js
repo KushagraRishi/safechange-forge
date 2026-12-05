@@ -144,7 +144,7 @@ async function icon(Comp, color) {
     { text: 'FDA root cause', options: { fontSize: 14, bold: true, color: C.accent5, breakLine: true } },
     { text: '\u201CSoftware Design Change\u201D', options: { fontSize: 26, bold: true, color: C.text2, fontFace: 'Georgia' } },
   ], 1.9, 4.95, 10.4, 1.2, { valign: 'middle' }, 'a5|root cause text');
-  source(s, 'Source: FDA recall Z-1609-2024 (Tandem Diabetes Care t:connect app v2.7), FDA.gov, as of April 15, 2024');
+  source(s, 'Source: FDA Class I recall Z-1609-2024, FDA.gov medical device recalls, as of April 15, 2024');
 
   // ============ 4. The numbers ============
   s = content('The problem', 'THE NUMBERS', 'Most software recalls start with a change');
@@ -217,7 +217,7 @@ async function icon(Comp, color) {
   pill(s, 'Real Forge app, not a mockup', 8.75, 5.45, 3.85, 0.5, X.accent6, C.text2, 'a6|real tag', 14);
 
   // ============ 7. How it works ============
-  s = content('The demo', 'HOW IT WORKS', 'One model and 11 Forge modules, all inside Atlassian');
+  s = content('The demo', 'TECHNOLOGICAL IMPLEMENTATION', 'One model and 11 Forge modules, all inside Atlassian');
   const inBox = async (k, y, Ic, head, sub, name) => {
     rbox(s, 0.7, y, 2.95, 1.1, X.lt2, `a${k}|input ${name}`, { r: 0.18, line: LINE });
     await iconIn(s, Ic, X.dk2, 0.92, y + 0.33, 0.44, `a${k}|input ${name} icon`);
@@ -265,7 +265,7 @@ async function icon(Comp, color) {
 
   // ============ 8. Results ============
   pres.addSection({ title: 'Proof' });
-  s = content('Proof', 'RESULTS', '83% of hazards caught on recalls it never saw');
+  s = content('Proof', 'RESULTS AND POTENTIAL IMPACT', '83% of hazards caught on recalls it never saw');
   text(s, '83%', 0.7, 1.95, 4.4, 1.3, { fontSize: 72, bold: true, color: C.accent1, fontFace: 'Georgia', valign: 'middle' }, 'a1|stat_model');
   text(s, 'SafeChange model', 0.7, 3.25, 4.4, 0.45, { fontSize: 19, bold: true, color: C.text1, valign: 'top' }, 'a1|stat_model caption');
   text(s, '56%', 0.7, 3.95, 4.4, 0.85, { fontSize: 40, bold: true, color: C.accent5, fontFace: 'Georgia', valign: 'middle' }, 'a2|stat_base');
